@@ -1,0 +1,113 @@
+/* Estilos generales */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background-color: #f8cccd; /* fondo rosado claro */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Arial', sans-serif;
+  }
+  
+  .contenedor {
+    position: relative;
+    width: 300px;
+    text-align: center;
+  }
+  
+  .imagen-carta {
+    width: 100%;
+    display: block;
+  }
+  
+  /* Botón "Ábreme" */
+  #abrirCarta {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+    z-index: 10;
+  }
+  
+  #abrirCarta:hover {
+    background-color: #ff1493;
+  }
+  
+  /* Mensaje oculto */
+  .mensaje {
+    margin-top: 20px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+    transition: all 0.8s ease;
+    display: none;
+    z-index: 10;
+  }
+  
+  .mensaje.mostrar {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+  
+  .mensaje h1 {
+    color: #d94c77;
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+  
+  .mensaje p {
+    font-size: 14px;
+    color: #444;
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  
+  .mensaje .posdata {
+    font-style: italic;
+    font-size: 13px;
+    color: #666;
+    margin-top: 20px;
+  }
+  
+  /* 🎂 Pasteles que caen */
+  .lluvia {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+  }
+  
+  .pastel {
+    position: absolute;
+    top: -40px;
+    font-size: 24px;
+    animation: caerPastel 5s linear forwards;
+  }
+  
+  @keyframes caerPastel {
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+  

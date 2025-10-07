@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta de Cumpleaños</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="contenedor">
+    <img src="images.jpg" alt="Sobre de carta" class="imagen-carta">
+    <button id="abrirCarta">Ábreme</button>
+
+    <!-- Mensaje oculto -->
+    <div class="mensaje" id="mensaje">
+      <h1>🎉 ¡Feliz Cumpleaños Keisy! 🎉</h1>
+      <p>
+        Estar a tu lado es como vivir dentro de un poema hermoso,<br>
+        cada momento contigo tiene magia, dulzura y luz.<br><br>
+        Tus ojos... tus ojos son estrellas que brillan en mi universo,<br>
+        con solo mirarlos se calma todo, y nace la paz en mi mundo.<br><br>
+        Gracias por existir, por ser tú, por regalarme tu sonrisa.💖
+      </p>
+      <p><strong>🫶 Te desea un Feliz Cumpleaños, yo, Javier. TQM 💕</strong></p>
+      <p class="posdata">Posdata: No pensé que sería tan difícil hacer una página XD.<br>  
+      Si te gustó todo... habrá valido la pena 🥹</p>
+    </div>
+  </div>
+
+  <!-- Lluvia de pasteles -->
+  <div class="lluvia" id="lluviaPasteles"></div>
+
+  <!-- Música local (debes tener musica.mp3 en la misma carpeta) -->
+  <audio id="musicaFondo" loop>
+    <source src="Musica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <!-- Script para mostrar mensaje y lluvia -->
+  <script>
+    const boton = document.getElementById("abrirCarta");
+    const mensaje = document.getElementById("mensaje");
+    const musica = document.getElementById("musicaFondo");
+
+    boton.addEventListener("click", () => {
+      mensaje.classList.add("mostrar");
+      boton.style.display = "none";
+      musica.play(); // ▶️ Reproducir música local al hacer clic
+    });
+
+    // 🎂 Lluvia de pasteles
+    const lluvia = document.getElementById("lluviaPasteles");
+    const emojis = ["🎂", "🧁", "🍰"];
+
+    function crearPastelito() {
+      const pastel = document.createElement("div");
+      pastel.classList.add("pastel");
+      pastel.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      pastel.style.left = Math.random() * 100 + "vw";
+      pastel.style.animationDuration = 3 + Math.random() * 2 + "s";
+      lluvia.appendChild(pastel);
+
+      setTimeout(() => {
+        pastel.remove();
+      }, 5000);
+    }
+
+    setInterval(crearPastelito, 300);
+  </script>
+</body>
+</html>
